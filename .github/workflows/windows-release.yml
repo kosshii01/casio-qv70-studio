@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: v0.5.0
+          ref: 9bac701bafd57d57f51724f95bbf0397df0a3de4
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -41,8 +41,11 @@ jobs:
           New-Item -ItemType Directory -Path "release/$package/licenses" -Force | Out-Null
           Copy-Item app/dist/QV70Studio.exe "release/$package/"
           Copy-Item app/README.md,app/CHANGELOG.md "release/$package/"
+          $source = (git rev-parse HEAD).Trim()
+          if ($source -ne '9bac701bafd57d57f51724f95bbf0397df0a3de4') { throw 'Unexpected build source' }
+          @("Source commit: $source", 'Release: v0.5.0 (350 ms revised distribution)', 'Original v0.5.0 source tag remains unchanged.', 'Post-switch wait: 350 ms; hardware retest pending.') | Set-Content "release/$package/BUILD-SOURCE.txt" -Encoding ascii
           @'
-          QV70 Studio 0.5.0 (Windows x64 public beta)
+          QV70 Studio 0.5.0 (Windows x64 public beta, 350 ms revised distribution)
           Extract the ZIP and launch QV70Studio.exe. No Python installation is required.
           A compatible USB-to-RS-232 driver and the original camera cable are still required.
           This executable is unsigned. Hardware testing of this build has not been completed.
@@ -102,4 +105,24 @@ jobs:
         run: |
           cd release
           sha256sum -c SHA256SUMS.txt
-          gh release upload v0.5.0 QV70Studio-0.5.0-Windows-x64.zip SHA256SUMS.txt
+          # Preserve the initial distribution once, before replacing its public asset.
+          original="QV70Studio-0.5.0-Windows-x64-original-150ms.zip"
+          if ! gh release view v0.5.0 --json assets --jq '.assets[].name' | grep -Fxq "$original"; then
+            mkdir -p old
+            gh release download v0.5.0 --pattern QV70Studio-0.5.0-Windows-x64.zip --pattern SHA256SUMS.txt --dir old
+            (cd old && sha256sum -c SHA256SUMS.txt)
+            mv old/QV70Studio-0.5.0-Windows-x64.zip "old/$original"
+            (cd old && sha256sum "$original" > SHA256SUMS-original-150ms.txt)
+            gh release upload v0.5.0 "old/$original" old/SHA256SUMS-original-150ms.txt
+          fi
+          gh release upload v0.5.0 QV70Studio-0.5.0-Windows-x64.zip SHA256SUMS.txt --clobber
+          # Verify the public release asset by downloading and checking it again.
+          mkdir -p verified
+          gh release download v0.5.0 --pattern QV70Studio-0.5.0-Windows-x64.zip --pattern SHA256SUMS.txt --dir verified
+          (cd verified && sha256sum -c SHA256SUMS.txt)
+          cmp SHA256SUMS.txt verified/SHA256SUMS.txt
+          gh release view v0.5.0 --json body --jq .body > release-notes.md
+          if ! grep -Fq '350 ms revised distribution' release-notes.md; then
+            printf '\n\n## 350 ms revised distribution\n\nThe primary Windows ZIP and SHA256SUMS.txt have been replaced following successful Windows CI. The original 150 ms package and its checksum are archived as separately named assets. The original v0.5.0 source tag is unchanged; the new binary was built from commit 9bac701bafd57d57f51724f95bbf0397df0a3de4 (also recorded in BUILD-SOURCE.txt). Hardware retesting of the 350 ms change is pending.\n\n350ms待機の修正版です。初回版は別名で保存し、従来のタグは維持しています。修正版の実機再検証は未実施です。\n' >> release-notes.md
+            gh release edit v0.5.0 --notes-file release-notes.md
+          fi
