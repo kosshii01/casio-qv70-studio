@@ -57,6 +57,7 @@ Windows x64ポータブル版（v0.5.0・公開ベータ・実機検証済み）
 
 本ソフトウェアは、1997年発売のQV-70を現代のPCで継続利用するための事例研究から生まれました。純正QV-LINKを用いた画像取得、仮想マシンの復旧、画像形式の比較、電池警告についての従来の研究報告は独立した資料として保存しています。
 
+- [純正QV-LINKの通信速度・切り替え処理の解析（日本語）](docs/qvlink-serial-analysis.ja.md)
 - [研究報告（日本語）](docs/research-report.ja.md)
 - [Technical report (English)](docs/research-report.en.md)
 - [測定データ](data/measurements.csv)・[研究用スクリプト](scripts/)
