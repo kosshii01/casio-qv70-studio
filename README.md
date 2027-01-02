@@ -8,7 +8,9 @@ QV70 Studioは、QV-70の内蔵メモリーからシリアル通信で画像を�
 
 **[QV70 Studio v0.5.0のリリース・ダウンロード](https://github.com/kosshii01/casio-qv70-studio/releases/tag/v0.5.0)**
 
-Windows x64ポータブル版（v0.5.0・公開ベータ・実機検証済み）はリリースのAssetsから入手できます。ZIPを展開して `QV70Studio.exe` を起動します。Pythonのインストールは不要です。EXEは未署名です。
+Windows x64ポータブル版（v0.5.0・公開ベータ）はリリースのAssetsから入手できます。ZIPを展開して `QV70Studio.exe` を起動します。Pythonのインストールは不要です。EXEは未署名です。
+
+v0.5.0の初回配布版（150ms待機）は実機検証済みです。350ms待機への修正版は同じリリースで再配布予定で、実機再検証は未実施です。ソースタグv0.5.0は初回版を保持し、修正版のビルド元は同梱の `BUILD-SOURCE.txt` で明示します。
 
 [リリース一覧](https://github.com/kosshii01/casio-qv70-studio/releases) · [最新版](https://github.com/kosshii01/casio-qv70-studio/releases/latest) · [変更履歴](app/CHANGELOG.md)
 
