@@ -8,7 +8,9 @@ QV70 Studio is an unofficial desktop application that reads photographs from the
 
 **[QV70 Studio v0.5.0 release and downloads](https://github.com/kosshii01/casio-qv70-studio/releases/tag/v0.5.0)**
 
-The portable Windows x64 build (v0.5.0, hardware-verified public beta) is distributed under the release Assets. Extract the ZIP and launch `QV70Studio.exe`. No Python installation is required. The executable is unsigned.
+The portable Windows x64 build (v0.5.0, public beta) is distributed under the release Assets. Extract the ZIP and launch `QV70Studio.exe`. No Python installation is required. The executable is unsigned.
+
+The original v0.5.0 distribution (150 ms delay) was hardware-verified. A revised 350 ms build is scheduled for redistribution under the same release and has not yet been retested on hardware. The original source tag is retained; the revised package identifies its exact source in `BUILD-SOURCE.txt`.
 
 [All releases](https://github.com/kosshii01/casio-qv70-studio/releases) · [Latest release](https://github.com/kosshii01/casio-qv70-studio/releases/latest) · [Changelog](app/CHANGELOG.md)
 
