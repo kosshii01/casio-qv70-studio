@@ -1,5 +1,11 @@
 # QV70 Studio — Changelog
 
+## Unreleased — 2027-01-03
+
+- Increase the existing post-baud-change settling delay from 150 to 350 ms for both acceleration and restoration; no other application behavior changes.
+- All 19 offline unit tests passed locally, including assertions for the new delay in both directions. Hardware retesting is pending; the published v0.5.0 build remains unchanged.
+- Record the original QV-LINK 2.6E static analysis in [Japanese](../docs/qvlink-serial-analysis.ja.md) and [English](../docs/qvlink-serial-analysis.en.md).
+
 ## 0.5.0 — 2027-01-03 (public beta)
 
 - Automatically embed known QV-70 specifications and software version in PNG EXIF, in all rendering modes and local BIN/CAM imports.
