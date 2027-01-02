@@ -127,7 +127,7 @@ class TestQV(unittest.TestCase):
 
     def test_baud_round_trip(self):
         fake = SerialFake(bytes.fromhex('0662060677066206064c066206'))
-        with QV(serial_obj=fake) as camera:
+        with QV(serial_obj=fake) as camera, patch("qv70_studio.time.sleep") as sleep:
             self.assertEqual(camera.count(), 6)
             camera.change_speed(115200)
             self.assertEqual(camera.count(), 6)
@@ -136,6 +136,7 @@ class TestQV(unittest.TestCase):
         self.assertEqual(fake.written, bytes.fromhex('054d50060543420306054d50060543422e06054d5006'))
         self.assertEqual(fake.write_speeds, [9600,9600,115200,115200,9600])
         self.assertEqual(fake.input_resets, 2)
+        self.assertEqual([call.args for call in sleep.call_args_list], [(0.35,), (0.35,)])
     def test_invalid_baud(self):
         fake = SerialFake(b'')
         with QV(serial_obj=fake) as camera:
