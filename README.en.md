@@ -57,6 +57,7 @@ See the [application guide](app/README.md#english) for detailed setup, the alter
 
 This software grew out of a case study on maintaining access to photographs from the 1997 QV-70. The original research on QV-LINK transfer, virtual-machine troubleshooting, image-format comparisons and battery warnings remains available as separate documentation.
 
+- [Static analysis of QV-LINK serial speed and switching (English)](docs/qvlink-serial-analysis.en.md)
 - [Technical report (English)](docs/research-report.en.md)
 - [研究報告（日本語）](docs/research-report.ja.md)
 - [Measurement data](data/measurements.csv) and [research scripts](scripts/)
