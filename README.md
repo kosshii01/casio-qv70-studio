@@ -8,7 +8,7 @@ QV70 Studioは、QV-70の内蔵メモリーからシリアル通信で画像を�
 
 **[QV70 Studio v0.5.0のリリース・ダウンロード](https://github.com/kosshii01/casio-qv70-studio/releases/tag/v0.5.0)**
 
-Windows x64ポータブル版（v0.5.0・公開ベータ）はリリースのAssetsに掲載します。ZIPを展開して `QV70Studio.exe` を起動します。Pythonのインストールは不要です。EXEは未署名です。
+Windows x64ポータブル版（v0.5.0・公開ベータ・実機検証済み）はリリースのAssetsから入手できます。ZIPを展開して `QV70Studio.exe` を起動します。Pythonのインストールは不要です。EXEは未署名です。
 
 [リリース一覧](https://github.com/kosshii01/casio-qv70-studio/releases) · [最新版](https://github.com/kosshii01/casio-qv70-studio/releases/latest) · [変更履歴](app/CHANGELOG.md)
 
@@ -50,6 +50,7 @@ Windows x64ポータブル版（v0.5.0・公開ベータ）はリリースのAss
 - v0.2.0ではWindows 11上でのGUI操作と実機取り込みに成功しました。
 - 先行実機試験では57600bpsで3回成功、115200bpsでは1回成功・2回エラーでした（少数試行）。
 - v0.4.0は[Windows CIビルド](https://github.com/kosshii01/casio-qv70-studio/actions/runs/53158630708)および17件のオフラインテストに成功しました。Windows 11とQV-70実機での動作も利用者が確認済みです。
+- v0.5.0は[Windows CIビルド](https://github.com/kosshii01/casio-qv70-studio/actions/runs/53322807525)と全19件の単体テストに成功しました。2027年1月3日、Windows 11とQV-70実機を用い、v0.5.0で3枚の画像を直接取り込みました。保存されたPNG全3枚からメーカー・機種名、画像寸法、焦点距離等の仕様、ソフトウェアバージョン、および各画像の取り込み日時とタイムゾーン（UTC+09:00）を読み出せることを確認しました。取り込み時刻は7秒間隔で記録され、実際の撮影日時ではない旨の注記も全3枚に含まれていました。 検証範囲は今回の画像取り込みとExif出力です。
 - QV-LINK補正は近似再現であり、完全な画素一致を保証するものではありません。他のQV機種は未検証です。
 
 ## 開発の背景・研究資料

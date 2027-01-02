@@ -8,7 +8,7 @@ QV70 Studio is an unofficial desktop application that reads photographs from the
 
 **[QV70 Studio v0.5.0 release and downloads](https://github.com/kosshii01/casio-qv70-studio/releases/tag/v0.5.0)**
 
-The portable Windows x64 build (v0.5.0, public beta) is distributed under the release Assets. Extract the ZIP and launch `QV70Studio.exe`. No Python installation is required. The executable is unsigned.
+The portable Windows x64 build (v0.5.0, hardware-verified public beta) is distributed under the release Assets. Extract the ZIP and launch `QV70Studio.exe`. No Python installation is required. The executable is unsigned.
 
 [All releases](https://github.com/kosshii01/casio-qv70-studio/releases) · [Latest release](https://github.com/kosshii01/casio-qv70-studio/releases/latest) · [Changelog](app/CHANGELOG.md)
 
@@ -50,6 +50,7 @@ See the [application guide](app/README.md#english) for detailed setup, the alter
 - Windows GUI and camera imports were confirmed with v0.2.0.
 - Earlier hardware trials had three successful transfers at 57,600 bps, compared with one success and two errors at 115,200 bps (small sample).
 - The v0.4.0 [Windows CI build](https://github.com/kosshii01/casio-qv70-studio/actions/runs/53158630708) and all 17 offline tests succeeded. The user has also confirmed operation on Windows 11 with a physical QV-70.
+- The v0.5.0 [Windows CI build](https://github.com/kosshii01/casio-qv70-studio/actions/runs/53322807525) and all 19 unit tests passed. On January 3, 2027, the user imported three photographs directly from a physical QV-70 on Windows 11 with v0.5.0. All three resulting PNG files were independently inspected and contained the expected maker/model, dimensions, optical specifications, software version, per-image import timestamps and time-zone offsets (UTC+09:00). The timestamps were seven seconds apart, and all three files explicitly identified import time as a substitute for the unknown original capture time. Hardware verification covers this import and EXIF output, not every feature or camera model.
 - QV-LINK rendering is an approximation, not guaranteed bit-exact. Other QV models have not been verified.
 
 ## Research and development background

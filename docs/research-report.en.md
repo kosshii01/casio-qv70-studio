@@ -2,7 +2,7 @@
 
 [日本語](research-report.ja.md) | English · [Back to QV70 Studio](../README.en.md)
 
-This document preserves the technical report preceding the development of QV70 Studio. See the software README for the current direct import method.
+This document preserves the technical report preceding the development of QV70 Studio. See the software README for the current direct import method. The addendum records the January 3, 2027 hardware verification.
 
 **Technical report — experiment conducted on January 1, 2027**
 
@@ -320,3 +320,9 @@ The reconstruction of a working acquisition environment demonstrated that photog
 - [Digital Camera Watch: memory-card price revisions (January 6, 2026, Japanese)](https://dc.watch.impress.co.jp/docs/news/2075941.html)
 
 This account has been reconstructed from actual session logs, the QV-70 manual and measurements of eight images. Generalised paths and revised helper scripts are labelled as such, and untested alternatives are kept separate from the confirmed results. This is a public repository; source photographs and personally identifying information have been excluded.
+
+## Addendum: Direct import and EXIF verification on Windows 11 (January 3, 2027)
+
+On January 3, 2027, the user imported three photographs directly from a physical QV-70 on Windows 11 with v0.5.0. All three resulting PNG files were independently inspected and contained the expected maker/model, dimensions, optical specifications, software version, per-image import timestamps and time-zone offsets (UTC+09:00). The timestamps were seven seconds apart, and all three files explicitly identified import time as a substitute for the unknown original capture time.
+
+Direct acquisition on a modern host, listed as unverified in the original report, has now been demonstrated using QV70 Studio. This test verifies acquisition and EXIF output, not recovery of the original exposure settings or capture time. Optical specifications in the EXIF reflect known model specifications rather than per-shot measurements. Only the validation results are published, not the original photographs. See the [technical guide](../app/README.md).

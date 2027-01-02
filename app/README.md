@@ -8,7 +8,7 @@ CASIO QV-70をWindows 11から直接読み出す、読み出し専用のGUI（�
 
 ### ダウンロード / Download
 
-**[Windows x64ポータブル版 / Portable Windows x64 build](https://github.com/kosshii01/casio-qv70-studio/releases/tag/v0.5.0)** — ZIPを展開して QV70Studio.exe を起動してください。Python不要、変換器ドライバーは必要です。未署名の公開ベータです。 / Extract the ZIP and run QV70Studio.exe; no Python installation required. Adapter driver is still required. Unsigned public beta. The previous v0.4.0 is hardware-verified; v0.5.0 adds EXIF metadata and has passed local offline tests. Windows hardware verification of v0.5.0 is pending.
+**[Windows x64ポータブル版 / Portable Windows x64 build](https://github.com/kosshii01/casio-qv70-studio/releases/tag/v0.5.0)** — ZIPを展開して QV70Studio.exe を起動してください。Python不要、変換器ドライバーは必要です。未署名の公開ベータです。 / Extract the ZIP and run QV70Studio.exe; no Python installation required. Adapter driver is still required. Unsigned public beta. v0.5.0はWindows 11とQV-70実機での画像取り込み・Exif出力を検証済みです。 / v0.5.0 has passed offline and Windows CI tests and hardware verification of image import and EXIF output.
 
 以下はPython版の導入手順です。 / The instructions below are for the alternative Python source distribution.
 
@@ -45,7 +45,7 @@ PNGは先行実験で好評だった独自デコード（480×240 JPEG復元→R
 
 - 利用者提供の3枚のCAMペイロードでPNG出力を確認。独立取得した1枚は前回のBIN、復元JPEGおよびPNGの画素に完全一致しました。これらの撮影データはリポジトリに含みません。
 - 疑似シリアル通信で応答、ブロック検証、終端ACK、破損時の中断、データ保護をテストしました。
-- **v0.2.0およびv0.4.0はWindows 11とQV-70実機での動作を利用者が確認済みです。v0.4.0では17件の単体テストにも合格しています。**
+- **v0.2.0、v0.4.0、v0.5.0はWindows 11とQV-70実機での画像取り込みを利用者が確認済みです。v0.5.0では全19件の単体テストにも合格し、実機から取り込んだPNG全3枚のExifを確認しました。**
 - 9600bpsで接続確認後、選択速度（9600/19200/38400/57600/115200bps、初期値57600）にCBコマンドで一時的に切り替え、画像枚数を再確認します。正常終了時または画像間での中止時に9600bpsへ戻します。8N1、DTR有効、RTS無効。速度の切り替え・復帰は疑似通信で確認済みで、実機の高速通信は利用者の実機で115200bpsが1成功・2エラー、57600bpsが3成功（試行数は少ない）でした。57600bpsを推奨します。通信エラー時はカメラを電源OFF/ONしてから、速度を下げて再試行してください。20KBのデータを送る理論最短時間は9600bpsで約21秒、115200bpsで約1.7秒（プロトコルやUSB遅延は別）。実際の各画像の受信時間と実効速度を画面に表示します。通信速度復帰の失敗は、画像保存の失敗と区別して警告します。切り替え後に残る可能性のあるノイズは次のコマンド送信前に受信バッファから除去します。カメラ内の画像を変更・削除するコマンドはありません。
 - 中止は現在の画像転送が終わってから行います。通信エラー後はカメラを再起動して再読み込みしてください。成功したデータは残ります。
 - v0.5.0以降はExifを自動付与します。撮影日時・生成日時・更新日時にはPCの各画像の取り込み時刻（BIN/CAMは変換時刻）を使用し、タイムゾーンも記録します。元の撮影時刻ではないことをImageDescriptionとUserCommentに明記します。保存フォルダー名も取込日時です。
@@ -72,7 +72,7 @@ Select **English** or **日本語** from the language selector in the top toolba
 
  Close competing serial applications and release any VMware USB passthrough. Select the COM port and read the camera in PLAY mode. Check or uncheck individual entries or use the master checkbox; image previews appear after downloading. Successfully saved entries are automatically unchecked. The preview fits the available panel continuously without cropping or changing the stored pixels; nearest-neighbor scaling preserves the pixel-art-like texture. Outputs are 320×240 PNG files only in a unique timestamped folder. Window geometry, maximized state, COM port, transfer speed, output folder, rendering mode and language are remembered. The default pipeline preserves the previously validated independent rendering (480×240 JPEG reconstruction, RGB decoding, Lanczos resize). No camera-specific enhancement is applied.
 
-Three private CAM payloads were tested offline; the independently transferred first payload reproduces the earlier BIN, JPEG and PNG pixels exactly. The mock serial and error-handling tests pass. The user has confirmed operation with a physical QV-70 on Windows 11 for v0.2.0 and v0.4.0. Unit tests cover language transitions, settings migration and preview calculations. No delete/write commands or cloud upload. From v0.5.0, EXIF dates use the local per-image import/conversion time, explicitly identified as a proxy in ImageDescription and UserComment; the actual capture time remains unknown. The CAM offset is only supported for the verified QV-70/QV-LINK 2.6E files. The app offers three render modes: the original independent decoder (default), approximate QV-LINK uncorrected, and approximate QV-LINK normal model correction. Prefetched thumbnails are not implemented. Baud negotiation temporarily switches from 9600 to the selected rate (up to 115200 bps; 57600 bps default) and confirms the count, then restores 9600 after normal completion or cancellation between photos. User hardware trials: 115200 bps 1 success / 2 errors; 57600 bps 3 successes / 0 errors. Small sample only. Return-to-9600 errors after saving are reported separately; power-cycle and select a lower speed if needed. Per-image elapsed time and throughput are displayed. The mock negotiation/restore tests pass.
+Three private CAM payloads were tested offline; the independently transferred first payload reproduces the earlier BIN, JPEG and PNG pixels exactly. The mock serial and error-handling tests pass. The user has confirmed operation with a physical QV-70 on Windows 11 for v0.2.0, v0.4.0 and v0.5.0 (three imported PNGs with verified EXIF). Unit tests cover language transitions, settings migration and preview calculations. No delete/write commands or cloud upload. From v0.5.0, EXIF dates use the local per-image import/conversion time, explicitly identified as a proxy in ImageDescription and UserComment; the actual capture time remains unknown. The CAM offset is only supported for the verified QV-70/QV-LINK 2.6E files. The app offers three render modes: the original independent decoder (default), approximate QV-LINK uncorrected, and approximate QV-LINK normal model correction. Prefetched thumbnails are not implemented. Baud negotiation temporarily switches from 9600 to the selected rate (up to 115200 bps; 57600 bps default) and confirms the count, then restores 9600 after normal completion or cancellation between photos. User hardware trials: 115200 bps 1 success / 2 errors; 57600 bps 3 successes / 0 errors. Small sample only. Return-to-9600 errors after saving are reported separately; power-cycle and select a lower speed if needed. Per-image elapsed time and throughput are displayed. The mock negotiation/restore tests pass.
 
 ## QV-LINK 画像処理の検証 / rendering validation
 
@@ -102,3 +102,11 @@ The common 256-level RGB tone LUT exactly maps all 691,200 components in three p
 - Metadata is added to the PNG eXIf chunk; the existing image rendering and pixel values are unchanged. / PNGのeXIfチャンクを追加し、画像処理および画素値は変更しません。
 
 The 11 privately supplied CAM files had an identical 87-byte header except for two bytes encoding the compressed payload length. The remaining data matched thumbnail and compressed image regions; one CAM payload matched the independent BIN byte-for-byte. The documented CV query for QV-700/770 returned only 06 and then timed out on the tested QV-70, so no capture-specific metadata was recovered. No private sample files are included. / CAM 11枚の比較では87バイトのヘッダー中の差分は画像長2バイトのみでした。QV-700/770向けCVコマンドはQV-70実機で06のみを返してタイムアウトしたため、撮影ごとの情報は取得できませんでした。試験画像は公開していません。
+
+### 実機検証結果 / Hardware verification (2027-01-03)
+
+2027年1月3日、Windows 11とQV-70実機を用い、v0.5.0で3枚の画像を直接取り込みました。保存されたPNG全3枚からメーカー・機種名、画像寸法、焦点距離等の仕様、ソフトウェアバージョン、および各画像の取り込み日時とタイムゾーン（UTC+09:00）を読み出せることを確認しました。取り込み時刻は7秒間隔で記録され、実際の撮影日時ではない旨の注記も全3枚に含まれていました。
+
+On January 3, 2027, the user imported three photographs directly from a physical QV-70 on Windows 11 with v0.5.0. All three resulting PNG files were independently inspected and contained the expected maker/model, dimensions, optical specifications, software version, per-image import timestamps and time-zone offsets (UTC+09:00). The timestamps were seven seconds apart, and all three files explicitly identified import time as a substitute for the unknown original capture time.
+
+No personal photographs are published. The test confirms serial import and metadata output, not the accuracy of an original shooting timestamp or all camera modes.

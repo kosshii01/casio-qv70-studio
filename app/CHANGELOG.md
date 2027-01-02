@@ -5,7 +5,8 @@
 - Automatically embed known QV-70 specifications and software version in PNG EXIF, in all rendering modes and local BIN/CAM imports.
 - Use per-image local import time for EXIF dates, recording the time zone and explicitly marking it as an import-time proxy rather than the original shooting time.
 - Omit unverified shooting-specific settings; preserve PNG pixel values, existing UI, output names and communication behavior.
-- 19 offline unit tests passed locally; physical Windows hardware verification of v0.5.0 is pending.
+- All 19 offline unit tests passed locally and in Windows CI; the portable build and release asset were verified.
+- Hardware verification (2027-01-03): three photographs successfully imported from a physical QV-70 on Windows 11; all three PNGs passed EXIF readback, including documented per-image import timestamps and time-zone offsets.
 
 ## 0.4.0 — 2027-01-02 (public beta)
 
