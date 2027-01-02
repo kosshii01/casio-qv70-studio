@@ -6,16 +6,18 @@ QV70 Studio is an unofficial desktop application that reads photographs from the
 
 ## Download
 
-**[QV70Studio-0.4.0-Windows-x64.zip](https://github.com/kosshii01/casio-qv70-studio/releases/download/v0.4.0/QV70Studio-0.4.0-Windows-x64.zip)**
+**[QV70 Studio v0.5.0 release and downloads](https://github.com/kosshii01/casio-qv70-studio/releases/tag/v0.5.0)**
 
-Portable Windows x64 build (v0.4.0, public beta). Extract the ZIP and launch `QV70Studio.exe`. No Python installation is required. The executable is unsigned.
+The portable Windows x64 build (v0.5.0, public beta) is distributed under the release Assets. Extract the ZIP and launch `QV70Studio.exe`. No Python installation is required. The executable is unsigned.
 
-[All releases](https://github.com/kosshii01/casio-qv70-studio/releases) · [Latest release](https://github.com/kosshii01/casio-qv70-studio/releases/latest) · [SHA-256 checksum](https://github.com/kosshii01/casio-qv70-studio/releases/download/v0.4.0/SHA256SUMS.txt) · [Changelog](app/CHANGELOG.md)
+[All releases](https://github.com/kosshii01/casio-qv70-studio/releases) · [Latest release](https://github.com/kosshii01/casio-qv70-studio/releases/latest) · [Changelog](app/CHANGELOG.md)
+
+The [previous portable release v0.4.0](https://github.com/kosshii01/casio-qv70-studio/releases/tag/v0.4.0) remains available.
 
 ## Features
 
 - Checkbox-based selection and batch import.
-- 320 × 240 PNG output, without invented EXIF capture timestamps.
+- 320 × 240 PNG output with automatic EXIF metadata. The computer’s local import time is used as a documented substitute for the unknown original capture time.
 - Three rendering modes: independent decoding (default), approximate uncorrected QV-LINK, and approximate normal model correction.
 - Adaptive 4:3 preview that fits the available panel.
 - Immediate switching between Japanese and English.

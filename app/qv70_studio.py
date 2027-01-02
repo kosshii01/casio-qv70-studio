@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""QV70 Studio — read-only Windows serial photo importer, v0.4.0.
+"""QV70 Studio — read-only Windows serial photo importer, v0.5.0.
 Protocol reference: Ken-ichi Hayashi, QV-10 Serial Communications Protocol (1998).
 https://www.asahi-net.or.jp/~xg2k-hys/qvprotocol-e.html
 JPEG framing/table constants adapted from QVplay 0.95 via libgphoto2.
@@ -22,9 +22,9 @@ from datetime import datetime
 from pathlib import Path
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
-from PIL import Image, ImageTk
+from PIL import Image, ImageTk, TiffImagePlugin
 
-VERSION = "0.4.0"
+VERSION = "0.5.0"
 BAUD_CODES = {9600: 46, 19200: 22, 38400: 11, 57600: 7, 115200: 3}
 DEFAULT_BAUD = 57600
 RENDER_MODES = {
@@ -380,11 +380,51 @@ def save_config(data):
         pass
 
 
+def build_exif(size, imported_at=None):
+    """Embed known QV-70 specifications and a documented import-time proxy."""
+    imported_at = imported_at if imported_at is not None else datetime.now().astimezone()
+    stamp = imported_at.strftime("%Y:%m:%d %H:%M:%S")
+    offset = imported_at.strftime("%z")
+    source = "Original capture time unavailable; EXIF capture time is the local import time."
+    exif = Image.Exif()
+    exif[0x0100], exif[0x0101] = size  # ImageWidth, ImageLength
+    exif[0x010E] = source
+    exif[0x010F] = "CASIO"
+    exif[0x0110] = "QV-70"
+    exif[0x0131] = f"QV70 Studio {VERSION}"
+    exif[0x0132] = stamp
+    rational = TiffImagePlugin.IFDRational
+    # ExifIFD must be nested inside IFD0. Aperture is APEX, not an f-number.
+    # F2.8 is the maximum lens aperture; the actual F2.8/F8 setting is unknown.
+    sub = {
+        0x8822: 3,                       # ExposureProgram: aperture priority
+        0x9000: b"0232",                 # ExifVersion
+        0x9003: stamp,                   # DateTimeOriginal: import-time proxy
+        0x9004: stamp,                   # DateTimeDigitized: PNG import
+        0x9205: rational(297, 100),      # MaxApertureValue: 2*log2(2.8)
+        0x9207: 2,                       # MeteringMode: center-weighted average
+        0x9209: 0x20,                    # Flash: no flash function
+        0x920A: rational(52, 10),        # FocalLength: 5.2 mm
+        0x9286: b"ASCII\x00\x00\x00" + source.encode("ascii"),
+        0xA002: size[0],                 # PixelXDimension
+        0xA003: size[1],                 # PixelYDimension
+        0xA403: 0,                       # WhiteBalance: auto
+    }
+    if len(offset) == 5:
+        zone = offset[:3] + ":" + offset[3:]
+        sub.update({0x9010: zone, 0x9011: zone, 0x9012: zone})
+    exif[0x8769] = sub
+    # No invented exposure time, actual aperture, ISO, compensation, GPS,
+    # 35mm-equivalent focal length or camera serial number.
+    return exif
+
+
 def save_picture(folder, stem, raw, mode="independent"):
     # Encode completely before creating the final PNG; no BIN/JPEG sidecars.
+    imported_at = datetime.now().astimezone()
     image = render(raw, mode)
     buffer = io.BytesIO()
-    image.save(buffer, format="PNG")
+    image.save(buffer, format="PNG", exif=build_exif(image.size, imported_at))
     png = Path(folder) / (stem + ".png")
     with png.open("xb") as f:
         try:

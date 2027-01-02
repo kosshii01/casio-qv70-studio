@@ -1,5 +1,12 @@
 # QV70 Studio — Changelog
 
+## 0.5.0 — 2027-01-03 (public beta)
+
+- Automatically embed known QV-70 specifications and software version in PNG EXIF, in all rendering modes and local BIN/CAM imports.
+- Use per-image local import time for EXIF dates, recording the time zone and explicitly marking it as an import-time proxy rather than the original shooting time.
+- Omit unverified shooting-specific settings; preserve PNG pixel values, existing UI, output names and communication behavior.
+- 19 offline unit tests passed locally; physical Windows hardware verification of v0.5.0 is pending.
+
 ## 0.4.0 — 2027-01-02 (public beta)
 
 - Japanese and English UI with immediate switching and saved language preference.

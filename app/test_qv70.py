@@ -1,12 +1,13 @@
 """Offline tests; no camera or personal photos required."""
 import io
+from datetime import datetime, timedelta, timezone
 import struct
 import tempfile
 import unittest
 from unittest.mock import Mock, patch
 from pathlib import Path
 from PIL import Image
-from qv70_studio import QV, ProtocolError, reconstruct, save_picture, make_batch, read_local, QV_TONE, render, DEFAULT_BAUD, fit_preview_size, Studio, translate, mode_id, localize_error, RENDER_MODES, ENGLISH
+from qv70_studio import QV, ProtocolError, reconstruct, save_picture, make_batch, read_local, QV_TONE, render, DEFAULT_BAUD, fit_preview_size, Studio, translate, mode_id, localize_error, RENDER_MODES, ENGLISH, build_exif, VERSION
 
 
 class SerialFake:
@@ -75,6 +76,54 @@ class TestQV(unittest.TestCase):
             with self.assertRaises(ValueError):
                 save_picture(d, "bad", b'bad')
             self.assertEqual(list(Path(d).iterdir()), [])
+
+    def test_exif_fields_and_import_time(self):
+        stamp = datetime(2027, 1, 3, 1, 2, 3, tzinfo=timezone(timedelta(hours=9)))
+        exif = build_exif((320, 240), stamp)
+        buf = io.BytesIO()
+        Image.new("RGB", (320, 240)).save(buf, format="PNG", exif=exif)
+        buf.seek(0)
+        with Image.open(buf) as im:
+            tags = im.getexif()
+            sub = tags.get_ifd(0x8769)
+            self.assertEqual((tags[0x010F], tags[0x0110]), ("CASIO", "QV-70"))
+            self.assertEqual(tags[0x0131], f"QV70 Studio {VERSION}")
+            self.assertEqual(tags[0x0132], "2027:01:03 01:02:03")
+            self.assertEqual((tags[0x0100], tags[0x0101]), (320, 240))
+            self.assertEqual((sub[0xA002], sub[0xA003]), (320, 240))
+            self.assertEqual(sub[0x9003], tags[0x0132])
+            self.assertEqual(sub[0x9004], tags[0x0132])
+            self.assertEqual([sub[k] for k in (0x9010, 0x9011, 0x9012)], ["+09:00"] * 3)
+            self.assertAlmostEqual(float(sub[0x920A]), 5.2)
+            self.assertAlmostEqual(2 ** (float(sub[0x9205]) / 2), 2.8, places=2)
+            self.assertEqual([sub[k] for k in (0x8822, 0x9207, 0x9209, 0xA403)], [3, 2, 32, 0])
+            self.assertIn(b"import time", sub[0x9286])
+            self.assertIn("import time", tags[0x010E])
+            for k in (0x829A, 0x829D, 0x8827, 0x9204, 0xA405):
+                self.assertNotIn(k, sub)
+            self.assertNotIn(0x8825, tags)
+
+    def test_png_metadata_preserves_pixels(self):
+        fixture = Image.frombytes("RGB", (320, 240), bytes(range(256)) * 900)
+        baseline = io.BytesIO()
+        fixture.save(baseline, format="PNG")
+        def idat(blob):
+            pos, output = 8, bytearray()
+            while pos + 12 <= len(blob):
+                length = int.from_bytes(blob[pos:pos+4], "big")
+                if blob[pos+4:pos+8] == b"IDAT":
+                    output.extend(blob[pos+8:pos+8+length])
+                pos += 12 + length
+            return bytes(output)
+        with tempfile.TemporaryDirectory() as d, patch("qv70_studio.render", return_value=fixture):
+            image, path = save_picture(d, "test", b"fixture")
+            self.assertEqual(image.tobytes(), fixture.tobytes())
+            self.assertEqual(idat(path.read_bytes()), idat(baseline.getvalue()))
+            with Image.open(path) as im:
+                self.assertEqual(im.tobytes(), fixture.tobytes())
+                self.assertEqual(im.getexif()[0x0110], "QV-70")
+            with self.assertRaises(FileExistsError):
+                save_picture(d, "test", b"fixture")
 
     def test_baud_round_trip(self):
         fake = SerialFake(bytes.fromhex('0662060677066206064c066206'))

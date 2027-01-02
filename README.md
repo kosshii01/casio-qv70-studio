@@ -6,16 +6,18 @@ QV70 Studioは、QV-70の内蔵メモリーからシリアル通信で画像を�
 
 ## ダウンロード
 
-**[QV70Studio-0.4.0-Windows-x64.zip](https://github.com/kosshii01/casio-qv70-studio/releases/download/v0.4.0/QV70Studio-0.4.0-Windows-x64.zip)**
+**[QV70 Studio v0.5.0のリリース・ダウンロード](https://github.com/kosshii01/casio-qv70-studio/releases/tag/v0.5.0)**
 
-Windows x64ポータブル版（v0.4.0・公開ベータ）。ZIPを展開して `QV70Studio.exe` を起動します。Pythonのインストールは不要です。EXEは未署名です。
+Windows x64ポータブル版（v0.5.0・公開ベータ）はリリースのAssetsに掲載します。ZIPを展開して `QV70Studio.exe` を起動します。Pythonのインストールは不要です。EXEは未署名です。
 
-[リリース一覧](https://github.com/kosshii01/casio-qv70-studio/releases) · [最新版](https://github.com/kosshii01/casio-qv70-studio/releases/latest) · [SHA-256チェックサム](https://github.com/kosshii01/casio-qv70-studio/releases/download/v0.4.0/SHA256SUMS.txt) · [変更履歴](app/CHANGELOG.md)
+[リリース一覧](https://github.com/kosshii01/casio-qv70-studio/releases) · [最新版](https://github.com/kosshii01/casio-qv70-studio/releases/latest) · [変更履歴](app/CHANGELOG.md)
+
+旧版の[ポータブル版 v0.4.0](https://github.com/kosshii01/casio-qv70-studio/releases/tag/v0.4.0)も入手できます。
 
 ## 主な機能
 
 - カメラ内の画像をチェックボックスで選択し、一括取り込み。
-- 320×240ピクセルのPNG出力。撮影日時が不明な場合にEXIF日時を捏造しません。
+- 320×240ピクセルのPNG出力。機種情報などのExifを自動付与し、PCの取り込み日時を撮影日時の代用として記録します（実際の撮影日時ではありません）。
 - 独自デコード（標準）とQV-LINKの無補正・標準補正を近似する計3種類の画像処理。
 - ウィンドウや仕切りの大きさに追従する4:3プレビュー。
 - 日本語・英語の即時切り替え。
