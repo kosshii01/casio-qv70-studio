@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: qv70-studio-v0.4.0-windows
+  group: qv70-studio-v0.5.0-windows
   cancel-in-progress: false
 
 jobs:
@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: v0.4.0
+          ref: v0.5.0
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -37,12 +37,12 @@ jobs:
       - name: Package and checksum
         shell: pwsh
         run: |
-          $package = 'QV70Studio-0.4.0-Windows-x64'
+          $package = 'QV70Studio-0.5.0-Windows-x64'
           New-Item -ItemType Directory -Path "release/$package/licenses" -Force | Out-Null
           Copy-Item app/dist/QV70Studio.exe "release/$package/"
           Copy-Item app/README.md,app/CHANGELOG.md "release/$package/"
           @'
-          QV70 Studio 0.4.0 (Windows x64 public beta)
+          QV70 Studio 0.5.0 (Windows x64 public beta)
           Extract the ZIP and launch QV70Studio.exe. No Python installation is required.
           A compatible USB-to-RS-232 driver and the original camera cable are still required.
           This executable is unsigned. Hardware testing of this build has not been completed.
@@ -80,7 +80,7 @@ jobs:
         with:
           name: windows-release
           path: |
-            release/QV70Studio-0.4.0-Windows-x64.zip
+            release/QV70Studio-0.5.0-Windows-x64.zip
             release/SHA256SUMS.txt
           if-no-files-found: error
 
@@ -102,4 +102,4 @@ jobs:
         run: |
           cd release
           sha256sum -c SHA256SUMS.txt
-          gh release upload v0.4.0 QV70Studio-0.4.0-Windows-x64.zip SHA256SUMS.txt
+          gh release upload v0.5.0 QV70Studio-0.5.0-Windows-x64.zip SHA256SUMS.txt
