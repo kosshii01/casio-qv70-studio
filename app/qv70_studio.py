@@ -325,7 +325,7 @@ class QV:
         self.command(b"CB", bytes((BAUD_CODES[baud],)))
         self.s.baudrate = baud
         self.speed = baud
-        time.sleep(.15)
+        time.sleep(.35)
         # No command is pending: discard possible transition noise before MP.
         self.s.reset_input_buffer()
 
